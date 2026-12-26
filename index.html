@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#e9e3d5">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>X 收藏目录</title>
+<style>
+/* 私人收藏室：石灰墙 + 胡桃层板 + 黄铜编号牌 + 装裱封面。
+   参考 qa/reference-hall.png 与 REFERENCES.md：颜色只来自封面，界面退后。 */
+:root{
+  --wall:#e9e3d5; --wall2:#e0d7c4; --mat:#f8f3e8; --ink:#2b241c; --ink2:#4a4034;
+  --muted:#655741; --faint:#7c6d55; --line:#cfc3aa; --line2:#bfb096;
+  --walnut:#472b19; --walnut2:#6a4326; --brass:#7d5f2c; --brass2:#d6ba82;
+  --red:#a83a2a;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.23,1,.32,1); --ease-press:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;color:var(--ink);font-family:var(--sans);
+  background:
+    radial-gradient(1100px 620px at 50% -180px,rgba(255,252,244,.85),transparent 62%),
+    linear-gradient(180deg,#ede7da,var(--wall) 340px,#e6dfcf);
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(168,58,42,.18)}
+input{caret-color:var(--red)}
+main,header{position:relative;z-index:1}
+
+header{position:sticky;top:0;z-index:30;background:rgba(233,227,213,.88);
+  backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);
+  border-bottom:1px solid var(--line2)}
+.hin{max-width:1280px;margin:auto;padding:10px 22px 8px;display:flex;align-items:baseline;gap:18px;min-width:0}
+h1{font-family:var(--serif);font-size:23px;margin:0;white-space:nowrap;font-weight:700;
+  letter-spacing:.1em;cursor:pointer;color:var(--ink)}
+.total{color:var(--faint);font-size:11.5px;white-space:nowrap;font-family:var(--mono);letter-spacing:.06em}
+.search{margin-left:auto;min-width:0;flex:0 1 170px;display:flex}
+input[type=search]{width:100%;min-width:0;padding:10px 2px;min-height:44px;border:none;border-bottom:1px solid var(--line2);
+  background:transparent;font-size:16px;outline:none;color:var(--ink);border-radius:0;
+  transition:border-color .25s var(--ease)}
+input[type=search]::placeholder{color:var(--faint);letter-spacing:.22em;font-size:13px}
+input[type=search]:focus{border-bottom-color:var(--brass)}
+.catalogBtn{flex:0 0 auto;border:none;background:none;color:var(--muted);font-family:var(--serif);
+  font-size:14px;letter-spacing:.26em;cursor:pointer;padding:12px 2px;min-height:44px;white-space:nowrap;transition:color .2s}
+.catalogBtn:active{color:var(--red);transform:scale(.97)}
+.catalogBtn{transition:color .18s var(--ease),transform .16s var(--ease-press)}
+main{max-width:1280px;margin:auto;padding:4px 0 110px}
+
+/* 书架 = 展柜一层 */
+.shelf{padding:52px 0 0}
+.shelf:nth-child(-n+3){animation:rise .6s var(--ease) both}
+.shelf:nth-child(2){animation-delay:.06s}.shelf:nth-child(3){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.shelfHead{display:flex;align-items:baseline;gap:14px;padding:0 22px;margin-bottom:22px}
+.shelfHead .hall{font-family:var(--serif);font-size:17px;color:var(--brass);letter-spacing:.08em}
+.shelfHead .vline{width:1px;height:22px;background:var(--line2);align-self:center}
+.shelfHead h2{font-family:var(--serif);font-size:29px;margin:0;font-weight:700;
+  letter-spacing:.08em;cursor:pointer;line-height:1.1;white-space:nowrap}
+.shelfHead .n{margin-left:auto;color:var(--faint);font-size:11.5px;font-family:var(--mono);white-space:nowrap}
+.shelfHead .more{border:none;background:none;color:var(--ink2);font-family:var(--serif);
+  font-size:14px;letter-spacing:.18em;cursor:pointer;padding:12px 2px;min-height:44px;white-space:nowrap;transition:color .18s var(--ease),transform .16s var(--ease-press)}
+.shelfHead .more:active{color:var(--red);transform:scale(.97)}
+/* 层板：胡桃木面 + 前立面 + 黄铜嵌线 + 板下墙影 */
+.row{display:flex;gap:20px;overflow-x:auto;padding:4px 22px 0;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;align-items:flex-end;
+  background:
+    repeating-linear-gradient(93deg,transparent 0 46px,rgba(30,18,10,.13) 46px 47px,transparent 47px 96px,rgba(255,214,160,.05) 96px 97px),
+    linear-gradient(180deg,transparent calc(100% - 32px),#8a5f3a calc(100% - 32px),#6f4827 calc(100% - 29px),#54341e calc(100% - 20px),#3c2615 calc(100% - 3px),#2b1a0e);
+  background-size:100% 32px,100% 100%;background-repeat:repeat-x,no-repeat;background-position:bottom,bottom;
+  box-shadow:0 26px 26px -24px rgba(62,44,26,.55)}
+.row::-webkit-scrollbar{display:none}
+.shelf{position:relative}
+.shelf::after{content:"";position:absolute;left:18px;bottom:-12px;height:1px;width:44px;
+  background:linear-gradient(90deg,var(--brass) var(--p,12%),var(--line) var(--p,12%))}
+.book{flex:0 0 134px;scroll-snap-align:start;cursor:pointer;transition:transform .2s var(--ease)}
+.book:active{transform:scale(.97)}
+.frame{position:relative;overflow:hidden;background:var(--mat);padding:6px;border:3px solid var(--walnut);transition:box-shadow .25s var(--ease)}
+  box-shadow:inset 0 0 0 1px rgba(214,186,130,.35),0 2px 3px rgba(62,44,26,.25),
+    0 18px 22px -14px rgba(62,44,26,.55)}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%)}
+.book:nth-child(3n) .frame::after{background:linear-gradient(112deg,transparent 55%,rgba(255,255,255,.10) 63%,transparent 71%)}
+.frame img{width:100%;height:172px;object-fit:cover;object-position:center 38%;display:block;background:var(--wall2);transition:transform .45s var(--ease)}
+/* 黄铜编号牌：钉在层板前立面 */
+.plaque{position:relative;margin:8px auto 7px;width:44px;text-align:center;
+  background:linear-gradient(180deg,#e3c98f,#c8a55e 55%,#a8854a);
+  color:#33260f;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;line-height:16px;
+  border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,246,220,.8),inset 0 -1px 0 rgba(90,64,28,.55),
+    0 1px 2px rgba(0,0,0,.35)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:3px;height:3px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#f4e2b0,#7d5f2c);transform:translateY(-50%)}
+.plaque::before{left:4px}.plaque::after{right:4px}
+/* 无封面 = 深色展签卡（素色文字封面） */
+.indexcard{height:172px;position:relative;padding:16px 14px 14px;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,#3a2c20,#2b2016 70%);color:#e9dfc9}
+.indexcard::before{content:"";position:absolute;inset:7px;border:1px solid rgba(214,186,130,.4);pointer-events:none}
+.indexcard .no{font-family:var(--mono);font-size:10px;color:var(--brass2);letter-spacing:.16em}
+.indexcard .t{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.6;margin-top:10px;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.indexcard .s{margin-top:auto;font-size:10.5px;line-height:1.6;color:#b7a888;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stamp{color:var(--red);font-family:var(--serif);font-weight:700;font-size:12px;
+  letter-spacing:.18em;display:inline-flex;align-items:center;gap:5px}
+.stamp::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);opacity:.75}
+.stamps{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* 整排页：墙签式陈列 */
+.page{padding:18px 22px 0;animation:rise .55s var(--ease) both}
+.pageHead{display:flex;align-items:baseline;gap:16px;margin:16px 0 4px;flex-wrap:wrap;
+  border-bottom:1px solid var(--ink);padding-bottom:16px}
+.back{border:none;background:none;color:var(--muted);font-family:var(--serif);font-size:14px;
+  letter-spacing:.18em;cursor:pointer;padding:12px 4px;min-height:44px;transition:color .18s var(--ease),transform .16s var(--ease-press)}
+.back:active{color:var(--red);transform:scale(.97)}
+.pageHead h2{font-family:var(--serif);font-size:36px;margin:0;font-weight:700;letter-spacing:.06em;line-height:1.12}
+.pageHead .n{color:var(--faint);font-size:12px;font-family:var(--mono)}
+.narrow{display:flex;gap:6px 20px;flex-wrap:wrap;margin:10px 0 0;align-items:baseline}
+.narrow .lab{font-size:11px;color:var(--faint);letter-spacing:.3em;font-family:var(--serif)}
+.chip{border:none;background:none;color:var(--muted);padding:10px 2px;min-height:44px;font-size:14px;cursor:pointer;
+  font-family:var(--serif);letter-spacing:.06em;border-bottom:1px solid transparent;line-height:1.4;transition:color .18s var(--ease),transform .16s var(--ease-press)}
+.chip small{color:var(--faint);margin-left:4px;font-size:11px;font-family:var(--mono)}
+.chip:active{color:var(--red);transform:scale(.97)}
+.chip.on{color:var(--red);border-bottom-color:var(--red);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:38px 20px;align-items:start;padding-top:28px}
+.card{margin:0;cursor:pointer;transition:transform .2s var(--ease)}
+.card:nth-child(-n+12){animation:rise .5s var(--ease) both}
+.card:active{transform:scale(.985)}
+.card .frame{padding:6px}
+.card .frame img{width:100%;height:auto;aspect-ratio:3/3.7;object-fit:cover;object-position:center 38%;display:block}
+.card .indexcard{height:auto;aspect-ratio:3/3.7;padding:18px 16px}
+.card .indexcard .t{font-size:18px}
+.cbody{padding:14px 2px 0}
+.cbody .no{font-family:var(--mono);font-size:11px;color:var(--brass);letter-spacing:.16em}
+.ctitle{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.45;text-wrap:balance;margin:4px 0 6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.csum{font-size:13px;line-height:1.7;color:var(--muted);margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cmeta .got{font-size:12px;color:var(--faint);letter-spacing:.1em;font-family:var(--serif)}
+.empty{padding:90px 0;text-align:center;color:var(--muted);font-family:var(--serif);
+  font-size:16px;letter-spacing:.16em;line-height:2}
+.empty button{margin-top:18px;border:1px solid var(--ink2);background:none;color:var(--ink);
+  font-family:var(--serif);font-size:14px;letter-spacing:.2em;padding:12px 26px;min-height:48px;cursor:pointer;
+  transition:color .18s var(--ease),border-color .18s var(--ease),transform .16s var(--ease-press)}
+.empty button:active{transform:scale(.97);color:var(--red);border-color:var(--red)}
+
+/* 目录卡 */
+.group{margin:34px 0}
+.group h3{font-family:var(--serif);font-size:15px;letter-spacing:.34em;margin:0 0 4px;
+  font-weight:700;border-bottom:1px solid var(--line2);padding-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:14px}
+#tagSearch{width:100%;padding:12px 2px;border:none;border-bottom:1px solid var(--line2);border-radius:0;
+  background:transparent;font-size:16px;outline:none;color:var(--ink)}
+#tagSearch::placeholder{color:var(--faint);letter-spacing:.24em}
+#tagSearch:focus{border-bottom-color:var(--brass)}
+
+/* 详情：展品说明牌 */
+dialog{overflow:auto;border:1px solid var(--line2);border-radius:3px;padding:0;width:min(600px,94vw);
+  max-height:92vh;background:linear-gradient(180deg,#efe9db,#e9e3d5);color:var(--ink);
+  box-shadow:0 40px 90px -24px rgba(52,38,22,.55)}
+dialog::backdrop{background:rgba(43,34,24,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .26s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){dialog[open],.shelf,.page,.card{animation:none}*{transition-property:opacity,color,background-color,border-color!important}}
+.dframe{margin:18px 18px 0;background:var(--mat);padding:8px;border:3px solid var(--walnut);
+  box-shadow:inset 0 0 0 1px rgba(214,186,130,.35),0 20px 28px -18px rgba(62,44,26,.55)}
+.dimg{width:100%;aspect-ratio:16/10;max-height:330px;object-fit:cover;object-position:center 38%;display:block}
+.dbody{padding:20px 24px 24px}
+.dbody .no{font-family:var(--mono);font-size:11px;color:var(--brass);letter-spacing:.18em}
+.dbody h3{font-family:var(--serif);margin:8px 0 10px;font-size:26px;text-wrap:balance;line-height:1.45;font-weight:700;letter-spacing:.02em}
+.dsum{font-size:15px;line-height:1.85;color:var(--ink2);margin:0}
+.dtags{margin:18px 0 0;border-top:1px solid var(--line2);padding-top:14px;
+  font-size:14px;line-height:2;color:var(--muted);font-family:var(--serif);letter-spacing:.06em}
+.dtags span{white-space:nowrap}
+.dbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.dbtns a{text-decoration:none;padding:12px 22px;border-radius:2px;background:var(--ink);
+  color:#f3ecdc;font-size:14.5px;font-family:var(--serif);letter-spacing:.2em;text-indent:.2em;
+  transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .16s var(--ease-press)}
+.dbtns a:active{transform:scale(.97)}
+.dbtns a.alt{background:transparent;color:var(--ink);border:1px solid var(--ink2)}
+.dnav{display:flex;justify-content:space-between;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.dnav button{border:none;background:none;color:var(--muted);font-family:var(--serif);font-size:14px;letter-spacing:.16em;cursor:pointer;padding:12px 4px;min-height:44px;transition:color .18s var(--ease),transform .16s var(--ease-press)}
+.dnav button:active{color:var(--red);transform:scale(.97)}
+.dclose{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:2px;
+  border:1px solid var(--line2);background:rgba(248,243,232,.94);color:var(--ink);
+  font-size:15px;cursor:pointer;z-index:2;transition:transform .16s var(--ease-press),color .18s var(--ease)}
+.dclose:active{transform:scale(.93)}
+.colophon{text-align:center;padding:70px 20px 10px;color:var(--faint)}
+.colophon .seal2{display:inline-block;width:30px;height:30px;line-height:30px;background:var(--red);
+  color:#f8f0e2;font-family:var(--serif);font-size:16px;border-radius:3px;transform:rotate(-2deg)}
+.colophon p{font-family:var(--serif);font-size:12.5px;letter-spacing:.3em;margin:16px 0 0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+dialog:focus{outline:none}
+@media(hover:hover){
+  .book:hover{transform:translateY(-2px)}
+  .book:hover .frame img,.card:hover .frame img{transform:scale(1.025)}
+  .card:hover .frame{box-shadow:inset 0 0 0 1px rgba(214,186,130,.35),0 4px 6px rgba(62,44,26,.22),0 26px 30px -16px rgba(62,44,26,.6)}
+  .chip:hover,.catalogBtn:hover,.back:hover,.shelfHead .more:hover{color:var(--red)}
+  .dbtns a:hover{background:var(--walnut)}
+  .dbtns a.alt:hover{background:transparent;color:var(--red);border-color:var(--red)}
+}
+@media(min-width:761px){
+  .hin{padding:20px 34px 16px} h1{font-size:25px}
+  .shelf{padding:56px 0 0}
+  .shelfHead{padding:0 34px;margin-bottom:26px}.shelfHead h2{font-size:36px}
+  .row{padding:6px 0 0;gap:30px;margin:0 34px}
+  .book{flex-basis:176px}.frame img{height:228px}.indexcard{height:228px}
+  .page{padding:22px 34px 0}.pageHead h2{font-size:46px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:48px 32px}
+  .ctitle{font-size:17.5px}
+}
+@media(max-width:460px){
+  .total{display:none}
+  .search{flex-basis:96px}.hin{padding:14px 18px 12px;gap:14px}
+  h1{font-size:20px}
+  .shelf{padding-top:36px}
+  .shelfHead{padding:0 18px;gap:10px;margin-bottom:18px}
+  .shelfHead h2{font-size:26px}.shelfHead .hall{font-size:15px}
+  .row{padding-left:18px;padding-right:18px;gap:16px}
+  .book{flex-basis:126px}.frame img{height:162px}.indexcard{height:162px}
+  .page{padding-left:18px;padding-right:18px}
+  .pageHead h2{font-size:32px}
+  .grid{gap:34px 16px}
+}
+</style>
+
+</head>
+<body>
+<header><div class="hin">
+  <h1 id="homeBtn">X 收藏</h1><span class="total" id="total"></span>
+  <div class="search"><input type="search" id="q" placeholder="搜一搜" aria-label="搜索收藏" autocomplete="off"></div>
+  <button class="catalogBtn" id="catalogBtn">目录卡</button>
+</div></header>
+
+<main id="main"></main>
+<dialog id="dlg" tabindex="-1" aria-label="藏品详情"><button class="dclose" id="dclose" aria-label="关闭">✕</button><div id="dcontent"></div></dialog>
+
+<script>
+let DATA=null, META=null;
+let view={kind:'hall'};            // hall | shelf | catalog | results
+let hallScroll=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FACE=8;                      // 每架架面只露这么多，横滑看完这一小排，整排页看全部
+const noOf=it=>'No.'+String(it.num).padStart(3,'0');
+
+const byTag=t=>DATA.items.filter(it=>it.tags.includes(t));
+function shelfItems(sh){
+  const items=sh.tag?byTag(sh.tag):DATA.items;
+  return sh.limit?items.slice(0,sh.limit):items;
+}
+const faceSeen=new Set();
+function faceItems(sh){
+  const items=shelfItems(sh);
+  if(!sh.tag){const f=items.slice(0,FACE);f.forEach(i=>faceSeen.add(i.key));return f;}
+  const pool=items.slice(0,40);
+  const ranked=[...pool.filter(i=>i.thumb),...pool.filter(i=>!i.thumb)];
+  const fresh=ranked.filter(i=>!faceSeen.has(i.key));
+  const f=(fresh.length>=FACE?fresh:[...fresh,...ranked.filter(i=>faceSeen.has(i.key))]).slice(0,FACE);
+  f.forEach(i=>faceSeen.add(i.key));return f;
+}
+function stampsOf(it){
+  const s=[];
+  if(it.tags.includes('有演示'))s.push('演示');
+  if(it.tags.includes('有源码'))s.push('源码');
+  if(it.tags.includes('只是图片搜集'))s.push('图片');
+  return s;
+}
+function bookHTML(it){
+  const cover=it.thumb
+    ? `<div class="frame"><img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy"></div>`
+    : `<div class="frame"><div class="indexcard">
+         <span class="no">${noOf(it)}</span>
+         <div class="t">${esc(it.title)}</div>
+         ${it.summary?`<div class="s">${esc(it.summary)}</div>`:''}
+       </div></div>`;
+  return `<article class="book" data-open="${esc(it.key)}" tabindex="0" role="button" aria-label="${esc(it.title)}">${cover}
+    <div class="plaque">${it.num}</div></article>`;
+}
+function cardHTML(it){
+  const stamps=stampsOf(it);
+  const head=it.thumb
+    ? `<div class="frame"><img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy"></div>`
+    : `<div class="frame"><div class="indexcard">
+         <span class="no">${noOf(it)}</span>
+         <div class="t">${esc(it.title)}</div>
+         ${it.summary?`<div class="s">${esc(it.summary)}</div>`:''}
+       </div></div>`;
+  const extra=['有仓库','提示词'].filter(t=>it.tags.includes(t)).join(' · ');
+  const meta=(stamps.length||extra)?`<div class="cmeta">
+        ${stamps.length?`<span class="stamps">${stamps.map(s=>`<span class="stamp">${s}</span>`).join('')}</span>`:''}
+        ${extra?`<span class="got">${esc(extra)}</span>`:''}
+      </div>`:'';
+  if(!it.thumb) return `<article class="card" data-open="${esc(it.key)}" tabindex="0" role="button" aria-label="${esc(it.title)}">${head}
+    ${meta?`<div class="cbody">${meta}</div>`:''}</article>`;
+  return `<article class="card" data-open="${esc(it.key)}" tabindex="0" role="button" aria-label="${esc(it.title)}">${head}
+    <div class="cbody">
+      <span class="no">${noOf(it)}</span>
+      <p class="ctitle">${esc(it.title)}</p>
+      ${it.summary?`<p class="csum">${esc(it.summary)}</p>`:''}
+      ${meta}
+    </div></article>`;
+}
+function renderHall(){
+  view={kind:'hall'}; faceSeen.clear();
+  $('main').innerHTML=META.shelves.map((sh,i)=>{
+    const items=shelfItems(sh);
+    return `<section class="shelf">
+      <div class="shelfHead"><span class="hall">${String(i+1).padStart(2,'0')}</span><span class="vline"></span>
+        <h2 data-shelf="${i}" tabindex="0" role="button" aria-label="整排看${esc(sh.name)}">${esc(sh.name)}</h2>
+        <span class="n">${items.length}</span>
+        <button class="more" data-shelf="${i}">全部 →</button></div>
+      <div class="row">${faceItems(sh).map(bookHTML).join('')}</div>
+    </section>`;
+  }).join('')+`<footer class="colophon"><span class="seal2">藏</span>
+    <p>共 ${DATA.total} 件 · 私人收藏 · 每日更新</p></footer>`;
+  syncURL();
+}
+function narrowChips(items,exclude){
+  const counts=new Map();
+  for(const it of items) for(const t of it.tags){
+    if(exclude.includes(t)||['没演示','没源码','有图片','只有链接'].includes(t)) continue;
+    counts.set(t,(counts.get(t)||0)+1);
+  }
+  return [...counts.entries()].filter(([,n])=>n<items.length&&n>=3)
+    .sort((a,b)=>b[1]-a[1]).slice(0,6);
+}
+function renderList(title,items,opts={}){
+  const rel=opts.narrow?narrowChips(items,opts.exclude||[]):[];
+  $('main').innerHTML=`<div class="page">
+    <div class="pageHead"><button class="back" id="backBtn">← 大厅</button>
+      <h2>${esc(title)}</h2><span class="n">${items.length} 条</span></div>
+    ${rel.length?`<div class="narrow"><span class="lab">只看</span>${rel.map(([t,n])=>
+      `<button class="chip" data-tag="${esc(t)}">${esc(t)}<small>${n}</small></button>`).join('')}</div>`:''}
+    ${items.length?`<div class="grid">${items.map(cardHTML).join('')}</div>`
+      :'<div class="empty">这一排是空的。<br><button id="backBtn">回大厅</button></div>'}
+  </div>`;
+}
+function renderShelf(i){
+  const sh=META.shelves[i]; if(!sh)return renderHall();
+  hallScroll=window.scrollY;
+  view={kind:'shelf',shelf:i};
+  renderList(sh.name,shelfItems(sh),{narrow:true,exclude:sh.tag?[sh.tag]:[]});
+  window.scrollTo({top:0}); syncURL();
+}
+function renderResults(title,items,tags){
+  view={kind:'results',title,tags:tags||[]};
+  renderList(title,items,{narrow:true,exclude:tags||[]});
+  window.scrollTo({top:0}); syncURL();
+}
+function renderCatalog(){
+  view={kind:'catalog'};
+  $('main').innerHTML=`<div class="page">
+    <div class="pageHead"><button class="back" id="backBtn">← 大厅</button><h2>目录卡</h2></div>
+    <input type="search" id="tagSearch" placeholder="搜标签" aria-label="搜索标签" autocomplete="off">
+    <div id="tagGroups"></div></div>`;
+  const draw=q=>{
+    q=(q||'').trim().toLowerCase();
+    $('tagGroups').innerHTML=META.families.map(f=>{
+      const tags=f.tags.filter(t=>!q||t.toLowerCase().includes(q));
+      if(!tags.length)return '';
+      return `<div class="group"><h3>${esc(f.name)}</h3><div class="chips">`+
+        tags.map(t=>`<button class="chip" data-tag="${esc(t)}">${esc(t)}<small>${META.counts[t]||0}</small></button>`).join('')+'</div></div>';
+    }).join('')||'<div class="empty">没有这个标签。<br><button id="backBtn">回大厅</button></div>';
+  };
+  draw('');
+  $('tagSearch').addEventListener('input',e=>draw(e.target.value));
+  window.scrollTo({top:0}); syncURL();
+}
+let detailKey=null;
+function openDetail(key){
+  const it=DATA.items.find(x=>x.key===key); if(!it)return;
+  detailKey=key;
+  const tags=it.tags.filter(t=>!(META.card_hidden||[]).includes(t));
+  const btns=[`<a href="${esc(it.post)}" target="_blank" rel="noopener">原帖</a>`]
+    .concat(it.demos.map((u,i)=>`<a class="alt" href="${esc(u)}" target="_blank" rel="noopener">演示${it.demos.length>1?i+1:''}</a>`))
+    .concat(it.repos.map((u,i)=>`<a class="alt" href="${esc(u)}" target="_blank" rel="noopener">仓库${it.repos.length>1?i+1:''}</a>`))
+    .concat(it.others.slice(0,2).map(()=>`<a class="alt" href="${esc(it.others[0])}" target="_blank" rel="noopener">相关链接</a>`).slice(0,1));
+  $('dcontent').innerHTML=`
+    ${it.thumb?`<div class="dframe"><img class="dimg" src="${esc(it.thumb)}" alt="${esc(it.title)}"></div>`:''}
+    <div class="dbody">
+      <span class="no">${noOf(it)}</span>
+      <h3>${esc(it.title)}</h3>
+      ${it.summary?`<p class="dsum">${esc(it.summary)}</p>`:''}
+      ${tags.length?`<p class="dtags">${tags.map(t=>`<span>${esc(t)}</span>`).join(' · ')}</p>`:''}
+      <div class="dbtns">${btns.join('')}</div>
+      <div class="dnav"><button data-nav="-1">← 上一件</button><button data-nav="1">下一件 →</button></div>
+    </div>`;
+  if(!$('dlg').open){$('dlg').showModal();$('dlg').focus({preventScroll:true});}
+}
+function syncURL(){
+  const p=new URLSearchParams();
+  if(view.kind==='shelf')p.set('shelf',META.shelves[view.shelf].name);
+  if(view.kind==='catalog')p.set('catalog','1');
+  if(view.kind==='results'&&view.tags.length)p.set('tags',view.tags.join(','));
+  history.replaceState(null,'',p.toString()?'?'+p:'./');
+}
+document.addEventListener('scroll',e=>{
+  const r=e.target; if(!r.classList||!r.classList.contains('row'))return;
+  const max=r.scrollWidth-r.clientWidth;
+  r.closest('.shelf').style.setProperty('--p',(max>0?12+88*r.scrollLeft/max:100)+'%');
+},true);
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const el=e.target.closest('[data-open],[data-shelf]');
+  if(!el||['INPUT','BUTTON','A'].includes(el.tagName))return;
+  e.preventDefault(); el.click();
+});
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('[data-nav]');
+  if(nav){const i=DATA.items.findIndex(x=>x.key===detailKey);
+    const n=DATA.items[(i+ +nav.dataset.nav+DATA.items.length)%DATA.items.length];
+    if(n)openDetail(n.key); return;}
+  const shelfBtn=e.target.closest('[data-shelf]');
+  if(shelfBtn)return renderShelf(+shelfBtn.dataset.shelf);
+  if(e.target.id==='backBtn'||e.target.id==='homeBtn'||e.target.closest('#homeBtn')){
+    const y=e.target.closest('#homeBtn')?0:hallScroll;
+    renderHall();
+    requestAnimationFrame(()=>{window.scrollTo({top:y});
+      setTimeout(()=>window.scrollTo({top:y}),60);});
+    return;
+  }
+  if(e.target.id==='catalogBtn')return renderCatalog();
+  const tagBtn=e.target.closest('[data-tag]');
+  if(tagBtn){
+    const t=tagBtn.dataset.tag;
+    if($('dlg').open)$('dlg').close();
+    const base=view.kind==='results'?view.tags:[];
+    const tags=base.includes(t)?base:[...base,t];
+    const items=DATA.items.filter(it=>tags.every(x=>it.tags.includes(x)));
+    return renderResults(tags.join(' + '),items,tags);
+  }
+  const card=e.target.closest('[data-open]');
+  if(card)openDetail(card.dataset.open);
+});
+let qTimer=null;
+$('q').addEventListener('input',e=>{clearTimeout(qTimer);qTimer=setTimeout(()=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(!q)return renderHall();
+  const items=DATA.items.filter(it=>
+    (it.title+' '+it.author+' '+it.tags.join(' ')+' '+(it.summary||'')).toLowerCase().includes(q));
+  view={kind:'results',title:'搜「'+e.target.value.trim()+'」',tags:[]};
+  renderList(view.title,items,{});
+},160);});
+// 安卓套壳返回键：先关详情，再退 App（同简报 App 的桥接约定）
+window.isReaderOpen=()=>$('dlg').open;
+window.closeReaderFromNative=()=>{if($('dlg').open)$('dlg').close();};
+$('dclose').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close();});
+
+$('main').innerHTML='<div class="empty">正在开馆……</div>';
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+  DATA=d; META=d.tags_meta;
+  $('total').textContent='共 '+d.total+' 条';
+  const p=new URLSearchParams(location.search);
+  const shelfName=p.get('shelf');
+  const tags=(p.get('tags')||'').split(',').filter(Boolean);
+  if(shelfName){
+    const i=META.shelves.findIndex(s=>s.name===shelfName);
+    i>=0?renderShelf(i):renderHall();
+  }else if(p.get('catalog'))renderCatalog();
+  else if(tags.length){
+    renderResults(tags.join(' + '),
+      DATA.items.filter(it=>tags.every(t=>it.tags.includes(t))),tags);
+  }else renderHall();
+  const open=p.get('open');
+  if(open){const it=DATA.items.find(x=>String(x.num)===open); if(it)openDetail(it.key);}
+}).catch(()=>{$('main').innerHTML='<div class="empty">目录没打开。<br><button onclick="location.reload()">再试一次</button></div>';});
+</script>
+</body>
+</html>
